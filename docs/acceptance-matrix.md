@@ -29,7 +29,7 @@ Se verificó además continuación sobre un hilo meteorológico con dos mensajes
 
 Seis controles adicionales aprobaron bloqueo de hilo ocupado, ausencia de consumo en ese rechazo, longitud máxima, CORS, token inválido y solicitud anónima. No constituyen un ensayo de carga. Veinte pruebas locales aprobaron; incluyen la conservación del índice ante una respuesta de embeddings incompleta.
 
-La latencia observada fue 10,322 s para la consulta combinada y 9,216 s al primer token. SQL y red de las siete búsquedas: 105,03–211,71 ms. La sonda health tardó 0,392 s; **no se confirmó arranque en frío**. Render documenta suspensión tras 15 minutos sin tráfico y reactivación aproximada de un minuto. No se presenta esa estimación como medición propia.
+La latencia observada fue 10,322 s para la consulta combinada y 9,216 s al primer token. SQL y red de las siete búsquedas: 105,03–211,71 ms. La sonda health tardó 0,392 s; esa sonda inicial no confirmó arranque en frío. Render documenta suspensión tras 15 minutos sin tráfico y reactivación aproximada de un minuto. Una prueba posterior dejó pasar 930,003 s sin tráfico propio y obtuvo HTTP 200 en 42,599 s. Los logs confirman apagado y nuevo proceso durante la ventana; después se recuperaron cuatro mensajes con la respuesta intacta y sin llamar al modelo. Véanse cold-start.json y cold-start-logs.json. Es una observación única, sin control sobre tráfico de terceros.
 
 Se mantiene 900/150: produce 15 fragmentos, frente a 27 con 600/100 y 14 con 1200/200. Solo 900/150 se evaluó por recuperación real. Siete preguntas con vocabulario cercano al corpus no calibran el umbral 0,45 ni estiman la tasa general de alucinación.
 

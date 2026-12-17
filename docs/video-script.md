@@ -10,7 +10,7 @@
 
 1:35–2:05. Crear otra conversación, volver a la primera y mostrar su recuperación. Recargar la página. La persistencia tras reiniciar Render ya se comprobó con hashes idénticos; no es necesario reiniciar durante la grabación.
 
-2:05–2:40. Cerrar sesión y entrar con la segunda cuenta. Mostrar que la lista cambia y que el acceso directo a la conversación anterior se rechaza. No mostrar contraseñas ni tokens.
+2:05–2:40. Cerrar sesión y entrar con la segunda cuenta. Mostrar que la lista cambia y mencionar las pruebas HTTP 404 del informe para solicitudes a conversaciones ajenas. No mostrar contraseñas ni tokens.
 
 2:40–2:55. Explicar: «No sustituye una revisión profesional, no inventa repuestos y opera con cuotas gratuitas. El video muestra únicamente resultados comprobados».
 

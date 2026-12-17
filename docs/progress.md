@@ -68,3 +68,7 @@ Evaluación real de recuperación: siete consultas, 7/7 documentos esperados en 
 Consulta combinada de marcas en producción: Chevrolet e Hino con alcance comercial, JAC K7 manual con motor específico y tres citas válidas. El agente rechazó inventar un filtro sin identificación. Duración 10,322 s, primer token 9,216 s. El primer selector de continuación tomó un hilo vacío: ese resultado no acredita memoria y permanece marcado no válido. La continuación corregida de B tomó un hilo con dos mensajes, produjo cuatro y conservó los anteriores; recordó el pronóstico sin volver a usar herramientas.
 
 La cuota real de A agotada rechazó otra consulta sin incremento del contador. B alcanzó cinco llamadas tras la continuación. No se restablecieron contadores ni se crearon cuentas para eludir el límite. Seis controles HTTP/concurrencia adicionales aprobaron sin llamar al modelo. Quedan como limitaciones una medición propia de arranque en frío, pruebas de carga y calibración estadística; el video corresponde al estudiante.
+
+## Arranque en frío medido
+
+Sonda única después de 930,003 s sin tráfico propio: HTTP 200, health ok, 42,599 s. Logs de Render: apagado 17:19:11 UTC; nuevo proceso 17:20:29 UTC, dentro de la ventana de sonda 17:19:48–17:20:30 UTC. Recuperación posterior: cuatro mensajes y última respuesta idéntica, sin llamadas LLM. Evidencia en cold-start.json y cold-start-logs.json. La limitación de medición propia de arranque indicada en fases anteriores queda resuelta con esta observación puntual. El tráfico de terceros no se controla.

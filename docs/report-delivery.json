@@ -1,9 +1,11 @@
 {
   "date": "2026-12-17",
-  "pages": 23,
+  "pages": 24,
   "authentic_screenshots": 14,
   "native_footnotes": 10,
   "local_tests_passed": 20,
   "artifacts": "PDF y Word locales, fuera de Git",
-  "secrets_included": false
+  "secrets_included": false,
+  "cold_start_measured_seconds": 42.599,
+  "cold_history_recovered_messages": 4
 }

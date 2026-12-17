@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-17",
+  "method": "Una solicitud health tras al menos 15 minutos 30 segundos sin tráfico propio al backend; el tráfico de terceros no se controla",
+  "idle_since_utc": "2026-12-17T17:04:18.390844+00:00",
+  "probe_started_at": "2026-12-17T17:19:48.393617+00:00",
+  "known_idle_seconds": 930.003,
+  "cold_start_confirmed_by_logs": true,
+  "gemini_calls": 0,
+  "http": 200,
+  "health": {
+    "status": "ok"
+  },
+  "seconds": 42.599,
+  "finished_at": "2026-12-17T17:20:30.993250+00:00",
+  "history_after_reactivation": {
+    "messages": 4,
+    "passed": true,
+    "llm_calls": 0
+  },
+  "log_evidence": "docs/cold-start-logs.json"
+}

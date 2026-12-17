@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-17",
+  "resource": "srv-dcho279ksfps739sqa1g",
+  "logs": [
+    {
+      "timestamp": "2026-12-17T17:19:11.376134004Z",
+      "message": "INFO:     Shutting down",
+      "instance": "srv-dcho279ksfps739sqa1g-b4s8k"
+    },
+    {
+      "timestamp": "2026-12-17T17:20:29.30289974Z",
+      "message": "INFO:     Started server process [46]",
+      "instance": "srv-dcho279ksfps739sqa1g-kzlzd"
+    },
+    {
+      "timestamp": "2026-12-17T17:20:29.302933981Z",
+      "message": "INFO:     Waiting for application startup.",
+      "instance": "srv-dcho279ksfps739sqa1g-kzlzd"
+    },
+    {
+      "timestamp": "2026-12-17T17:20:29.381806819Z",
+      "message": "INFO:     Application startup complete.",
+      "instance": "srv-dcho279ksfps739sqa1g-kzlzd"
+    }
+  ]
+}
