@@ -6,20 +6,22 @@
     "dev": "next dev --webpack",
     "build": "next build --webpack",
     "start": "next start",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/answer.test.mjs"
   },
   "dependencies": {
+    "@supabase/supabase-js": "latest",
+    "@tailwindcss/postcss": "latest",
     "next": "latest",
     "react": "latest",
     "react-dom": "latest",
-    "@supabase/supabase-js": "latest",
-    "tailwindcss": "latest",
-    "@tailwindcss/postcss": "latest"
+    "react-markdown": "10.1.0",
+    "tailwindcss": "latest"
   },
   "devDependencies": {
-    "typescript": "latest",
     "@types/node": "latest",
     "@types/react": "latest",
-    "@types/react-dom": "latest"
+    "@types/react-dom": "latest",
+    "typescript": "latest"
   }
 }
