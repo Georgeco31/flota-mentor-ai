@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-17",
+  "scope": "PostgreSQL remoto real; ejecución local",
+  "checkpoint_recovered_new_pool": true,
+  "tool_calls": [
+    "buscar_conocimiento_tecnico"
+  ],
+  "retrieved_ids": [
+    "bf68daf298c67db75dcd15a7c904c23579a4afda146eb1b91ec8a2915b301c85",
+    "f3d6760b5e936cf74b458ca795a8d316c785c3232ce6209d91710e8149264a56",
+    "3d590c82e70f59f4e025866f1e46e81e69d1b9df3951e58074acf6258b3c8e16",
+    "784f8bcebcccbdc0ab042b13c5a832276793e34991f4718a282a25f2e32b7f9d"
+  ],
+  "response": [
+    {
+      "type": "text",
+      "text": "Antes de iniciar un viaje con un vehículo de carga, es necesario realizar una inspección exterior y en cabina que abarca los siguientes puntos principales:\n\n* **Sistemas críticos:** Revisar los frenos de servicio y de estacionamiento, la dirección, los neumáticos, las ruedas y los aros [bf68daf298c67db75dcd15a7c904c23579a4afda146eb1b91ec8a2915b301c85]. *(Nota de seguridad: Ante fallas detectadas en frenos, dirección o neumáticos, se debe suspender la operación y solicitar revisión profesional).*\n* **Seguridad y visibilidad:** Verificar luces y reflectores, espejos, bocina, limpiaparabrisas y el equipo de emergencia [bf68daf298c67db75dcd15a7c904c23579a4afda146eb1b91ec8a2915b301c85].\n* **Acoplamientos y carga:** Comprobar las conexiones del remolque, los acoplamientos, así como la correcta distribución y sujeción de la carga [bf68daf298c67db75dcd15a7c904c23579a4afda146eb1b91ec8a2915b301c85].\n* **Registro:** Documentar las observaciones y comunicar cualquier defecto al responsable de mantenimiento [bf68daf298c67db75dcd15a7c904c23579a4afda146eb1b91ec8a2915b301c85].\n\n**Fuentes:**\n* [bf68daf298c67db75dcd15a7c904c23579a4afda146eb1b91ec8a2915b301c85]"
+    }
+  ]
+}

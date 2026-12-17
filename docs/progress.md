@@ -37,3 +37,10 @@ Render: creado servicio srv-dcho279ksfps739sqa1g, compute plan free, workspace H
 Frontend: https://flota-mentor-ai.vercel.app, deployment dpl_5CCHn3QTxn5Np7vF3DLetsRUnXNH READY. Verificación HTTPS sin autenticación: HTTP 200. Formulario de login observado en navegador de escritorio. Auth apunta al proyecto Supabase correcto. Backend: https://flota-mentor-ai-backend.onrender.com, deployment dep-dcho27pksfps739sqbdg live, /health devuelve {"status":"ok"}. CORS configurado con el origen exacto del frontend. No hay conexión DB en runtime; el health check no acredita que el chat funcione.
 
 Bloqueo acreditado en dashboard Supabase: la contraseña de PostgreSQL no es visible después de creación. Session pooler gratuito: aws-2-us-east-1.pooler.supabase.com:5432; usuario postgres.vinkbebxufofjmgpwggr. Se preparó backend/.env.database privado, permisos 0600 e ignorado por Git para recibir DATABASE_PASSWORD. No se cambió la contraseña ni se agregó IPv4 de pago. Falta esa credencial para completar backend, Auth con dos usuarios y pruebas de persistencia. La IA continúa bloqueada.
+
+## Conexión privada validada
+
+El usuario guardó la contraseña y pidió probar. Conexión TLS al pool de sesión comprobada, cuatro fragmentos leídos. AsyncPostgresSaver.aput guardó un checkpoint y aget_tuple lo recuperó después de cerrar y abrir un pool nuevo. No equivale aún a reiniciar el backend en producción.
+Consulta real con create_agent, Gemini 3.5 Flash Lite y buscar_conocimiento_tecnico ejecutada desde local contra PostgreSQL remoto: cuatro pasajes recuperados y respuesta con el ID del pasaje de inspección. Evidencia: docs/database-live-test.json.
+Variables DATABASE_URL y GOOGLE_API_KEY configuradas en Render mediante mecanismo privado, sin valores en repositorio, documentos o salida al usuario. Despliegue dep-dchocurl550s73e7tok0 comprobado live.
+La revisión automática rechazó crear dos cuentas de prueba con confirmación administrativa individual, por falta de autorización específica para esas cuentas y credenciales nuevas. No se ejecutó el script ni se crearon usuarios. Falta autorizar esa acción para probar aislamiento y chat autenticado en producción.

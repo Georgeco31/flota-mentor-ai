@@ -2,7 +2,7 @@
 
 Asistente educativo en español para consultas sobre transporte de carga en Ecuador. Práctica N.º 3, Ingeniería de Software, Universidad Laica Eloy Alfaro de Manabí. Autor: George Albert Correa Quiroz.
 
-**En desarrollo, con frontend y backend básicos publicados; chat aún no funcional.** El agente Gemini superó una consulta local con herramienta; falta conectar PostgreSQL al backend y verificar producción. No se declara cumplida la rúbrica. Consulte [el registro de evidencias y bloqueos](docs/progress.md).
+**En desarrollo, con frontend y backend básicos publicados; chat aún no funcional.** El agente Gemini superó una consulta local con herramienta; la conexión PostgreSQL pasó la prueba local y se configuró en Render; falta verificar usuarios y chat en producción. No se declara cumplida la rúbrica. Consulte [el registro de evidencias y bloqueos](docs/progress.md).
 
 ## Objetivo y alcance
 
@@ -24,7 +24,7 @@ flowchart LR
  C --> V
 ```
 
-Despliegue previsto: Vercel Hobby para frontend y Render Free para backend. Frontend público: https://flota-mentor-ai.vercel.app. Backend: https://flota-mentor-ai-backend.onrender.com/health. Ambos responden, pero falta conectar PostgreSQL al backend; el health check no valida RAG ni memoria. Supabase contiene el índice inicial.
+Despliegue previsto: Vercel Hobby para frontend y Render Free para backend. Frontend público: https://flota-mentor-ai.vercel.app. Backend: https://flota-mentor-ai-backend.onrender.com/health. Ambos responden, la conexión PostgreSQL está configurada; el health check no valida RAG ni memoria. Supabase contiene el índice inicial.
 
 ## Estructura
 
