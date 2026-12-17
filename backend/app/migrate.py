@@ -9,6 +9,7 @@ async def main():
     async with database() as pool:
         async with pool.connection() as conn:
             await conn.execute(Path(__file__).resolve().parents[1].joinpath('migrations/001_core.sql').read_text(), prepare=False)
+            await conn.execute(Path(__file__).resolve().parents[1].joinpath('migrations/002_evidence.sql').read_text(), prepare=False)
             await conn.execute('set search_path to flota_private,public')
             await AsyncPostgresSaver(conn).setup()
             for table in ('checkpoints','checkpoint_blobs','checkpoint_writes','checkpoint_migrations'):

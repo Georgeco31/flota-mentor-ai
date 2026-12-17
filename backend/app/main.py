@@ -11,6 +11,7 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field
+from psycopg.types.json import Jsonb
 from langgraph.checkpoint.postgres.aio import AsyncPostgresSaver
 from app.config import get_settings
 from app.database import database
@@ -82,8 +83,10 @@ async def history(thread_id: UUID, user=Depends(identity)):
     async with get_pool().connection() as conn:
         await conn.execute('set search_path to flota_private,public')
         checkpoint = await AsyncPostgresSaver(conn).aget_tuple({'configurable': {'thread_id': str(thread_id)}})
+        evidence = await (await conn.execute('select message_id,sources from flota_private.answer_sources where thread_id=%s', (thread_id,))).fetchall()
+    source_map = {row['message_id']: row['sources'] for row in evidence}
     messages = checkpoint.checkpoint.get('channel_values', {}).get('messages', []) if checkpoint else []
-    return [{'role': 'user' if m.type == 'human' else 'assistant', 'content': m.content}
+    return [{'role': 'user' if m.type == 'human' else 'assistant', 'content': plain_text(m.content), 'sources': source_map.get(m.id, [])}
             for m in messages if m.type in ('human','ai') and m.content and not getattr(m,'tool_calls',None)]
 
 class Chat(BaseModel):
@@ -95,6 +98,8 @@ async def chat(body: Chat, user=Depends(identity)):
     await owned(body.thread_id, user)
     if os.getenv('GOOGLE_FREE_TIER_VERIFIED') != 'true': return chat_disabled()
     pool = get_pool()
+    async with pool.connection() as conn:
+        await conn.execute("update public.conversations set title=%s where id=%s and user_id=%s and title='Nueva conversación'", (body.message[:70],body.thread_id,user))
     async def stream():
         retrieved = []
         try:
@@ -119,6 +124,10 @@ async def chat(body: Chat, user=Depends(identity)):
                                     if isinstance(block, dict) and block.get('type') == 'text':
                                         yield packet('token', block.get('text', ''))
                     sources = {r['id']: r for r in retrieved}
+                    state = await agent.aget_state({'configurable': {'thread_id': str(body.thread_id)}})
+                    final_messages = state.values.get('messages', [])
+                    if final_messages and final_messages[-1].type == 'ai':
+                        await conn.execute('insert into flota_private.answer_sources(thread_id,message_id,sources) values (%s,%s,%s) on conflict(thread_id,message_id) do update set sources=excluded.sources', (body.thread_id, final_messages[-1].id, Jsonb(list(sources.values()))))
                     yield packet('sources', list(sources.values()))
                     yield packet('done', True)
                 finally:
@@ -131,3 +140,8 @@ async def chat(body: Chat, user=Depends(identity)):
 
 def packet(kind, data):
     return 'data: ' + json.dumps({'type':kind,'data':data}, ensure_ascii=False, default=str) + '\n\n'
+
+
+def plain_text(content):
+    if isinstance(content,str): return content
+    return ''.join(block.get('text','') for block in content if isinstance(block,dict) and block.get('type')=='text')

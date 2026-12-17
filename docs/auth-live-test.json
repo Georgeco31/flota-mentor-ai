@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-17",
+  "method": "signup API + confirmación administrativa individual de fixtures; no prueba de entrega del correo",
+  "checks": [
+    {
+      "account": "docente",
+      "login_http": 200
+    },
+    {
+      "account": "aislamiento",
+      "login_http": 200
+    }
+  ]
+}
