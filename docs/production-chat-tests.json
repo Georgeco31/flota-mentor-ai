@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-17",
+  "checks": [
+    {
+      "test": "Historial real recuperable por API autenticada",
+      "passed": false,
+      "messages": 1
+    },
+    {
+      "test": "Fuentes persistentes recuperadas",
+      "passed": false,
+      "source_count": 0
+    },
+    {
+      "test": "Cita corresponde a pasaje recuperado",
+      "passed": false
+    }
+  ],
+  "public_sample": [
+    {
+      "role": "user",
+      "content": "Consulta la biblioteca técnica una vez: ¿qué debo revisar antes de salir de viaje? Cita las fuentes recuperadas.",
+      "sources": []
+    }
+  ]
+}

@@ -111,7 +111,7 @@ async def chat(body: Chat, user=Depends(identity)):
                 try:
                     agent = build_agent(pool, AsyncPostgresSaver(conn), user, retrieved)
                     async for event in agent.astream_events({'messages':[{'role':'user','content':body.message}]},
-                            {'configurable':{'thread_id':str(body.thread_id)}, 'recursion_limit':8}, version='v2'):
+                            {'configurable':{'thread_id':str(body.thread_id)}, 'recursion_limit':24}, version='v2'):
                         kind = event['event']
                         if kind == 'on_tool_start':
                             logger.info('tool_start name=%s', event['name'])
@@ -132,9 +132,9 @@ async def chat(body: Chat, user=Depends(identity)):
                     yield packet('done', True)
                 finally:
                     await conn.execute('select pg_advisory_unlock(hashtextextended(%s,0))', (str(body.thread_id),))
-        except Exception:
+        except Exception as exc:
             # No guardar cuerpos ni excepciones del proveedor: pueden contener secretos.
-            logger.warning('chat_execution_failed')
+            logger.warning('chat_execution_failed type=%s', type(exc).__name__)
             yield packet('error', 'No se pudo completar la consulta. Puede existir un límite de cuota o conexión; no se reintentó automáticamente.')
     return StreamingResponse(stream(), media_type='text/event-stream', headers={'Cache-Control':'no-store','X-Accel-Buffering':'no'})
 

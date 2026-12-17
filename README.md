@@ -84,7 +84,7 @@ Sinotruk fue investigado a nivel comercial; no se indexó información específi
 
 `create_agent` usa un system prompt español propio, herramientas con @tool y AsyncPostgresSaver. `buscar_conocimiento_tecnico` recupera datos de pgvector; `consultar_pronostico` consulta hoy y mañana en seis ciudades ecuatorianas; `calcular_costo_operativo` estima litros, USD y costo por km con valores explícitos.
 
-Cada llamada LLM y embedding reserva contador persistente atómicamente: 20 al día globales, 2 por minuto y 5 por usuario/día, separados por tipo. Intentos fallidos cuentan. Sin reintentos automáticos. Recursión máxima 8, ejecución máxima 90 segundos, salida 512 tokens. No se ha probado el comportamiento concurrente contra producción.
+Cada llamada LLM y embedding reserva contador persistente atómicamente: 20 al día globales, 2 por minuto y 5 por usuario/día, separados por tipo. Intentos fallidos cuentan. Sin reintentos automáticos. Recursión máxima 24, ejecución máxima 90 segundos, salida 512 tokens. No se ha probado el comportamiento concurrente contra producción.
 
 ## Frontend
 

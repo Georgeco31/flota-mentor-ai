@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-17",
+  "scope": "dos sesiones reales en producción",
+  "checks": [
+    {
+      "test": "A lista propia",
+      "passed": true
+    },
+    {
+      "test": "B lista propia",
+      "passed": true
+    },
+    {
+      "test": "B no lee conversación A",
+      "http": 404,
+      "passed": true
+    },
+    {
+      "test": "B no usa thread_id A",
+      "http": 404,
+      "passed": true
+    },
+    {
+      "test": "RLS REST oculta fila A a B",
+      "http": 200,
+      "passed": true
+    },
+    {
+      "test": "Checkpoints no expuestos en esquema público",
+      "http": 404,
+      "passed": true
+    }
+  ]
+}

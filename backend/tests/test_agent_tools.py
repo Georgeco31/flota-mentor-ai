@@ -56,3 +56,21 @@ async def test_create_agent_with_simulated_model_calls_real_tool():
     result=await agent.ainvoke({'messages':[{'role':'user','content':'Calcula el viaje'}]})
     assert any(m.type=='tool' and '40' in m.content for m in result['messages'])
     assert result['messages'][-1].content == 'El gasto estimado es 40 USD.'
+
+def test_history_normalizes_provider_blocks():
+    from app.main import plain_text
+    assert plain_text([{'type':'text','text':'Respuesta con fuente'},{'type':'thinking','text':'privado'}]) == 'Respuesta con fuente'
+    assert plain_text('Historial') == 'Historial'
+
+@pytest.mark.asyncio
+async def test_graph_budget_allows_final_response_after_tool():
+    from langchain.agents import create_agent
+    from langchain.agents.middleware import ModelCallLimitMiddleware,ToolCallLimitMiddleware
+    from langchain_core.language_models.fake_chat_models import FakeMessagesListChatModel
+    from langchain_core.messages import AIMessage
+    class Model(FakeMessagesListChatModel):
+        def bind_tools(self,tools,**kwargs):return self
+    model=Model(responses=[AIMessage(content='',tool_calls=[{'name':'calcular_costo_operativo','args':{'distancia_km':200,'rendimiento_km_l':5,'precio_usd_l':1},'id':'budget-call','type':'tool_call'}]),AIMessage(content='40 USD')])
+    agent=create_agent(model,tools=[calcular_costo_operativo],middleware=[ModelCallLimitMiddleware(run_limit=4,exit_behavior='error'),ToolCallLimitMiddleware(run_limit=3,exit_behavior='continue')])
+    output=await agent.ainvoke({'messages':[{'role':'user','content':'Calcula'}]},{'recursion_limit':24})
+    assert output['messages'][-1].content=='40 USD'
