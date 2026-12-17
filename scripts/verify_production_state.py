@@ -1,4 +1,4 @@
-import asyncio,json,sys
+import asyncio,json,sys,re
 from pathlib import Path
 import httpx
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'backend'))
@@ -18,7 +18,7 @@ async def main():
   source_ids={s['id'] for m in messages for s in m.get('sources',[])}
   checks.append({'test':'Fuentes persistentes recuperadas','passed':bool(source_ids),'source_count':len(source_ids)})
   response='\n'.join(m['content'] for m in messages if m['role']=='assistant')
-  checks.append({'test':'Cita corresponde a pasaje recuperado','passed':any(s in response for s in source_ids)})
+  checks.append({'test':'Cita corresponde a pasaje recuperado','passed':bool(source_ids) and bool(re.findall(r'\b[a-f0-9]{64}\b',response)) and set(re.findall(r'\b[a-f0-9]{64}\b',response)).issubset(source_ids)})
  report={'date':'2026-12-17','checks':checks,'public_sample':messages}
  Path('docs/production-chat-tests.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
  print(json.dumps(checks,ensure_ascii=False))

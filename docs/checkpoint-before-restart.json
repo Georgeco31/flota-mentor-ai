@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-17",
+  "checks": [
+    {
+      "test": "docente historial y tool call real",
+      "passed": true,
+      "tools": [
+        "buscar_conocimiento_tecnico"
+      ],
+      "messages": 2
+    },
+    {
+      "test": "aislamiento historial y tool call real",
+      "passed": true,
+      "tools": [
+        "consultar_pronostico"
+      ],
+      "messages": 2
+    }
+  ],
+  "histories": {
+    "docente": "d0a993df8a363121e3368ee65e031bf043a38c1eb0396b5d55d3e9ad78031d5e",
+    "aislamiento": "5aa04d9ee56abb20d0d5493e5e19a5db5acfa5789be9558d92a00d610c34a486"
+  },
+  "weather_tool_output": {
+    "ubicacion": "manta, Ecuador",
+    "tipo": "pronóstico, no observación",
+    "daily": {
+      "time": [
+        "2026-12-17",
+        "2026-12-18"
+      ],
+      "temperature_2m_max": [
+        29.6,
+        27.2
+      ],
+      "temperature_2m_min": [
+        26.1,
+        25.1
+      ],
+      "precipitation_sum": [
+        19.5,
+        35.6
+      ],
+      "wind_speed_10m_max": [
+        14.2,
+        10.1
+      ]
+    },
+    "unidades": {
+      "time": "iso8601",
+      "temperature_2m_max": "°C",
+      "temperature_2m_min": "°C",
+      "precipitation_sum": "mm",
+      "wind_speed_10m_max": "km/h"
+    },
+    "fuente": "https://open-meteo.com/",
+    "consulta": "2026-12-17T15:48:59.142334+00:00"
+  }
+}

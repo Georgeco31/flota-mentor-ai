@@ -1,6 +1,10 @@
 # Registro de progreso — 17 de diciembre de 2026
 
-## Estado verificable
+## Estado actual
+
+Frontend y backend publicados y funcionales. Dos cuentas reales con login comprobado; seis controles de aislamiento aprobados, RAG y pronóstico mediante tool calling real, y ambos historiales idénticos tras reiniciar Render. Informe de 15 páginas en PDF y Word con diez capturas auténticas. No se declara completada la rúbrica: faltan ampliación documental, calibración RAG y evaluación integral. Las secciones siguientes conservan cronológicamente los estados y bloqueos anteriores.
+
+## Fase inicial — registro histórico
 
 La práctica no está completada ni desplegada. El código continúa la estructura original y conserva el .env privado.
 
@@ -20,7 +24,7 @@ La práctica no está completada ni desplegada. El código continúa la estructu
 - Vercel: equipo identificado; API get_team omite el plan. Falta comprobar Hobby antes de aprovisionar.
 - GitHub: conector devolvió 404 para Georgeco31/flota-mentor-ai; CLI gh no disponible. Sin repositorio remoto ni push: la revisión automática bloqueó la creación pública hasta recibir autorización específica en chat.
 
-## Bloqueos actuales
+## Bloqueos de la fase inicial
 
 Se requiere conexión PostgreSQL privada para ejecutar el backend y el checkpointer; la integración administra SQL pero no entrega contraseña de conexión. No se cambia ni restablece ninguna credencial sin intervención segura. Faltan configuración Auth real y dos cuentas, prueba de memoria tras reinicio, garantía del plan Vercel, repositorio y despliegue público.
 
@@ -44,3 +48,13 @@ El usuario guardó la contraseña y pidió probar. Conexión TLS al pool de sesi
 Consulta real con create_agent, Gemini 3.5 Flash Lite y buscar_conocimiento_tecnico ejecutada desde local contra PostgreSQL remoto: cuatro pasajes recuperados y respuesta con el ID del pasaje de inspección. Evidencia: docs/database-live-test.json.
 Variables DATABASE_URL y GOOGLE_API_KEY configuradas en Render mediante mecanismo privado, sin valores en repositorio, documentos o salida al usuario. Despliegue dep-dchocurl550s73e7tok0 comprobado live.
 La revisión automática rechazó crear dos cuentas de prueba con confirmación administrativa individual, por falta de autorización específica para esas cuentas y credenciales nuevas. No se ejecutó el script ni se crearon usuarios. Falta autorizar esa acción para probar aislamiento y chat autenticado en producción.
+
+## Dos cuentas y capturas autorizadas
+
+Dos cuentas reales creadas por signup API y confirmadas individualmente de manera administrativa para las pruebas autorizadas; no se cambió la confirmación global. Ambas iniciaron sesión con HTTP 200. Credenciales únicamente en backend/.env.demo, permisos 0600 e ignoradas por Git.
+Seis comprobaciones reales de aislamiento aprobadas: lista propia por cuenta, GET ajeno 404, POST con thread_id ajeno 404, RLS REST oculta fila ajena y checkpoints fuera de API pública.
+Se corrigió la normalización del contenido de Gemini y la conservación de fuentes por mensaje. El límite inicial de ocho pasos causó GraphRecursionError en producción; fue corregido a 24, manteniendo cuotas por llamada. 18 pruebas locales aprobadas, incluida regresión de presupuesto de pasos.
+Consulta RAG real completada desde la web publicada con cuatro fuentes; historial recuperado tras recarga. Verificación de IDs citados con los pasajes reales aprobada. Consulta meteorológica real desde la segunda cuenta completada y tool call consultar_pronostico confirmado en el checkpoint. Capturas auténticas en deliverables/capturas y manifiesto con sus alcances. El fallo inicial se conserva como evidencia de diagnóstico y no como prueba aprobada.
+Se inició dep-dci09jrl550s73evboq0 para comprobar persistencia después de reiniciar el backend, comparando hashes de los dos historiales.
+
+Resultado de reinicio: ambos historiales se recuperaron con hashes idénticos después de dep-dci09jrl550s73evboq0 live. Tool calls reales confirmados en los checkpoints: buscar_conocimiento_tecnico para A y consultar_pronostico para B. Se incluyeron diez capturas auténticas en el informe; una documenta el fallo inicial corregido.

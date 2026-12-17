@@ -3,24 +3,106 @@
   "checks": [
     {
       "test": "Historial real recuperable por API autenticada",
-      "passed": false,
-      "messages": 1
+      "passed": true,
+      "messages": 2
     },
     {
       "test": "Fuentes persistentes recuperadas",
-      "passed": false,
-      "source_count": 0
+      "passed": true,
+      "source_count": 4
     },
     {
       "test": "Cita corresponde a pasaje recuperado",
-      "passed": false
+      "passed": true
     }
   ],
   "public_sample": [
     {
       "role": "user",
-      "content": "Consulta la biblioteca técnica una vez: ¿qué debo revisar antes de salir de viaje? Cita las fuentes recuperadas.",
+      "content": "Usa buscar_conocimiento_tecnico una vez. Resume en tres puntos la inspección previa al viaje y cita el documento recuperado.",
       "sources": []
+    },
+    {
+      "role": "assistant",
+      "content": "Resumen de la inspección previa al viaje basado en el documento recuperado:\n\n1. **Revisión exterior y de cabina:** Se deben inspeccionar los componentes críticos de seguridad y operación, incluyendo los frenos de servicio y estacionamiento, las conexiones del remolque, el sistema de dirección, las luces, los reflectores, los neumáticos, las ruedas, los aros, los espejos, la bocina, los limpiaparabrisas, los acoplamientos y el equipo de emergencia.\n2. **Control de carga:** Es indispensable verificar la correcta distribución y la adecuada sujeción de la carga antes de iniciar la operación.\n3. **Gestión de fallas y registro:** Toda observación debe documentarse y los defectos encontrados deben comunicarse al responsable de mantenimiento. Si se detecta una falla crítica (como en frenos o dirección), se debe suspender la salida y solicitar una evaluación profesional.\n\n*(Fuente: Documento ID `bf68daf298c67db75dcd15a7c904c23579a4afda146eb1b91ec8a2915b301c85`)*",
+      "sources": [
+        {
+          "id": "bf68daf298c67db75dcd15a7c904c23579a4afda146eb1b91ec8a2915b301c85",
+          "content": "# Inspección previa al viaje\n\n## Alcance\nSíntesis educativa de la guía FMCSA estadounidense, no normativa ecuatoriana ni certificación de seguridad.\n\n## Revisión exterior y cabina\nAntes de operar, revisar frenos de servicio y estacionamiento, conexiones del remolque, dirección, luces y reflectores, neumáticos, ruedas y aros, espejos, bocina, limpiaparabrisas, acoplamientos y equipo de emergencia. Verificar distribución y sujeción de carga. Si se detecta una falla crítica, suspender la salida y solicitar evaluación profesional.\n\n## Registro\nDocumentar observaciones y comunicar defectos al responsable de mantenimiento. Una lista completada no sustituye una inspección especializada ni garantiza la seguridad del vehículo.",
+          "metadata": {
+            "url": "https://csa.fmcsa.dot.gov/SafetyPlanner/MyFiles/SubSections.aspx?ch=23&sec=68&sub=166",
+            "hash": "887c3b1a7c622e9118970a0a3781442ef722595fec0edbe24da9adbbfb5ba9d3",
+            "year": null,
+            "brand": "General",
+            "model": null,
+            "scope": "Guía educativa; jurisdicción de referencia Estados Unidos",
+            "title": "Inspección previa al viaje",
+            "engine": null,
+            "source": "Síntesis original basada en FMCSA Safety Planner 6.3.4",
+            "system": "Frenos, dirección, neumáticos y carga",
+            "section": "# Inspección previa al viaje",
+            "consulted_at": "2026-12-17"
+          },
+          "similarity": 0.777334668158304
+        },
+        {
+          "id": "f3d6760b5e936cf74b458ca795a8d316c785c3232ce6209d91710e8149264a56",
+          "content": "# Registro de mantenimiento y entrega de conductor\n\n## Plantilla original de registro\nEsta es una propuesta organizativa del proyecto, sin intervalos técnicos prescritos. Registrar fecha, identificación del vehículo, kilometraje, conductor saliente y entrante, observaciones, trabajo realizado, repuesto validado, taller y referencia del comprobante.\n## Preparación de viaje\nAnotar origen, destino, distancia estimada, autonomía basada en consumo medido y pronóstico con fecha. El costo es una estimación con valores aportados por el usuario. El registro no certifica que el vehículo sea seguro para circular. Ante una falla crítica debe intervenir personal competente.",
+          "metadata": {
+            "url": "https://csa.fmcsa.dot.gov/SafetyPlanner/MyFiles/SubSections.aspx?ch=22&sec=65&sub=148",
+            "hash": "ca008f74a2e11b802fc80141dd479fed60c8221cc0f1bb3651037ebb506b112c",
+            "year": null,
+            "brand": "General",
+            "model": null,
+            "scope": "Comercial o propuesta educativa; no manual de taller",
+            "title": "Registro de mantenimiento y entrega de conductor",
+            "engine": null,
+            "source": "Propuesta original; referencia general FMCSA sobre registros de inspección",
+            "system": "Identificación y registro",
+            "section": "# Registro de mantenimiento y entrega de conductor",
+            "consulted_at": "2026-12-17"
+          },
+          "similarity": 0.698358113905354
+        },
+        {
+          "id": "3d590c82e70f59f4e025866f1e46e81e69d1b9df3951e58074acf6258b3c8e16",
+          "content": "# Identificación de vehículos y repuestos\n\n## Alcance documental\nLa página comercial de Chevrolet Ecuador consultada enumera NPR 815 EIII, NQR 915 EIII y FTR 1624 EIII. Esta comprobación de denominaciones no acredita un año, motor ni intervalo de servicio. No se incorporó un manual de taller.\n## Identificación antes de comprar\nComo regla de esta biblioteca, para consultar piezas se solicita VIN, año, modelo completo, motor y configuración. La semejanza entre nombres no demuestra compatibilidad. Sin catálogo específico se deriva la comprobación al fabricante o taller; no se asignan números de parte.",
+          "metadata": {
+            "url": "https://www.chevrolet.com.ec/camiones-y-buses",
+            "hash": "57bd1f877aaa7ad7e6fda81cff8e2d060f12c45acb3941b28371a8edee86bf5b",
+            "year": null,
+            "brand": "Chevrolet",
+            "model": "NPR 815 EIII; NQR 915 EIII; FTR 1624 EIII",
+            "scope": "Comercial o propuesta educativa; no manual de taller",
+            "title": "Identificación de vehículos y repuestos",
+            "engine": null,
+            "source": "Síntesis original de Flota Mentor AI",
+            "system": "Identificación y registro",
+            "section": "# Identificación de vehículos y repuestos",
+            "consulted_at": "2026-12-17"
+          },
+          "similarity": 0.638689702999746
+        },
+        {
+          "id": "784f8bcebcccbdc0ab042b13c5a832276793e34991f4718a282a25f2e32b7f9d",
+          "content": "# Hino: alcance de la consulta documental\n\n## Catálogo comercial consultado\nEl sitio Hino Mavesa muestra los DUTRO CITY 514, 616, 716 C y 816 C dentro de la Serie 300; también presenta series 500 y 700. Esta nota es una síntesis comercial original, no una ficha de reparación ni prueba de compatibilidad.\n## Límite técnico\nNo se dispone aquí de un manual específico de lubricación o mantenimiento de esos vehículos. No se ofrecen viscosidades, capacidades, torques ni intervalos. Se requiere consultar el manual del vehículo identificado y confirmar su mercado y año.",
+          "metadata": {
+            "url": "https://hinomavesa.com.ec/",
+            "hash": "4da3bf741d36d2d6f508b770354c5822fe39dfc6781dc1700cfff7d7ffe3dc22",
+            "year": null,
+            "brand": "Hino",
+            "model": "DUTRO CITY 514; DUTRO 616; DUTRO 716 C; DUTRO 816 C",
+            "scope": "Comercial o propuesta educativa; no manual de taller",
+            "title": "Hino: alcance de la consulta documental",
+            "engine": null,
+            "source": "Síntesis original de Flota Mentor AI",
+            "system": "Identificación y registro",
+            "section": "# Hino: alcance de la consulta documental",
+            "consulted_at": "2026-12-17"
+          },
+          "similarity": 0.616690989741353
+        }
+      ]
     }
   ]
 }

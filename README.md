@@ -2,7 +2,7 @@
 
 Asistente educativo en español para consultas sobre transporte de carga en Ecuador. Práctica N.º 3, Ingeniería de Software, Universidad Laica Eloy Alfaro de Manabí. Autor: George Albert Correa Quiroz.
 
-**En desarrollo, con frontend y backend básicos publicados; chat aún no funcional.** El agente Gemini superó una consulta local con herramienta; la conexión PostgreSQL pasó la prueba local y se configuró en Render; falta verificar usuarios y chat en producción. No se declara cumplida la rúbrica. Consulte [el registro de evidencias y bloqueos](docs/progress.md).
+**En desarrollo, con frontend y backend básicos publicados; RAG, pronóstico y dos sesiones reales verificados.** El agente Gemini superó una consulta local con herramienta; la conexión PostgreSQL pasó la prueba local y se configuró en Render; RAG y pronóstico respondieron en producción con dos cuentas aisladas. No se declara cumplida la rúbrica. Consulte [el registro de evidencias y bloqueos](docs/progress.md).
 
 ## Objetivo y alcance
 
@@ -24,7 +24,7 @@ flowchart LR
  C --> V
 ```
 
-Despliegue previsto: Vercel Hobby para frontend y Render Free para backend. Frontend público: https://flota-mentor-ai.vercel.app. Backend: https://flota-mentor-ai-backend.onrender.com/health. Ambos responden, la conexión PostgreSQL está configurada; el health check no valida RAG ni memoria. Supabase contiene el índice inicial.
+Despliegue activo: Vercel Hobby para frontend y Render Free para backend. Frontend público: https://flota-mentor-ai.vercel.app. Backend: https://flota-mentor-ai-backend.onrender.com/health. Ambos responden, la conexión PostgreSQL está configurada; el health check no valida RAG ni memoria. Supabase contiene el índice inicial.
 
 ## Estructura
 
@@ -64,13 +64,13 @@ cd backend
 .venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --no-access-log
 ```
 
-La migración crea tablas LangGraph mediante setup(). Los checkpoints viven en flota_private, sin permisos del navegador. Las conversaciones tienen RLS por auth.uid(). El backend valida tokens consultando Supabase Auth y verifica user_id e id antes de acceder a cualquier checkpoint. No acepta un thread_id sin propiedad comprobada. Hay registro/login/logout en interfaz, pendiente de validar contra dos cuentas reales.
+La migración crea tablas LangGraph mediante setup(). Los checkpoints viven en flota_private, sin permisos del navegador. Las conversaciones tienen RLS por auth.uid(). El backend valida tokens consultando Supabase Auth y verifica user_id e id antes de acceder a cualquier checkpoint. No acepta un thread_id sin propiedad comprobada. Hay registro/login/logout en interfaz, validado con dos cuentas reales de prueba, confirmadas individualmente por administración.
 
 ## Documentación y RAG
 
 Textos Markdown o PDF locales con archivo JSON de igual nombre. Se normalizan saltos de línea y espacios finales; RecursiveCharacterTextSplitter usa 900 caracteres y 150 de solapamiento con prioridad para secciones y párrafos. Se conserva título, URL, marca, modelo, año, motor, sistema, sección, fecha y hash; desconocidos permanecen null. Identificador SHA-256 estable por documento, versión y posición. La ingesta sustituye atómicamente la versión anterior y omite documentos sin cambios.
 
-Gemini Embedding 1 genera 768 dimensiones. Documentos usan aembed_documents y consultas aembed_query. Se busca por distancia coseno en pgvector, hasta cuatro pasajes con similitud mínima 0,45, umbral inicial pendiente de calibración. La UI muestra pasajes recuperados por el servidor, no una lista de enlaces inventada por el LLM. La verificación semántica de citas todavía requiere pruebas reales.
+Gemini Embedding 1 genera 768 dimensiones. Documentos usan aembed_documents y consultas aembed_query. Se busca por distancia coseno en pgvector, hasta cuatro pasajes con similitud mínima 0,45, umbral inicial pendiente de calibración. La UI muestra pasajes recuperados por el servidor, no una lista de enlaces inventada por el LLM. La prueba real verifica que los IDs citados pertenecen a los pasajes recuperados; la evaluación semántica amplia y la calibración del umbral siguen pendientes.
 
 Fuentes consultadas el 17 de diciembre de 2026:
 
@@ -103,12 +103,12 @@ cd backend
 .venv/bin/python -m pytest -q
 ```
 
-16 pruebas locales aprobadas. `docs/free-probe.json` acredita embeddings y meteorología reales; `docs/llm-probe.json` registra el fallo inicial de recursión y `docs/agent-trace.json` la prueba posterior exitosa con tool calling real. Las simulaciones no acreditan Gemini en producción. Véase docs/progress.md para lo pendiente.
+18 pruebas locales aprobadas. `docs/free-probe.json` acredita embeddings y meteorología reales; `docs/llm-probe.json` registra el fallo inicial de recursión y `docs/agent-trace.json` la prueba posterior exitosa con tool calling real. Las pruebas reales adicionales acreditan RAG y pronóstico en producción, seis controles de aislamiento y recuperación idéntica de ambos historiales tras reiniciar Render; véanse `docs/production-chat-tests.json`, `docs/production-isolation.json` y `docs/checkpoint-after-restart.json`. Las pruebas simuladas se mantienen diferenciadas.
 
 Antes del push: `backend/.venv/bin/python scripts/audit_secrets.py`. El detector revisa árbol, índice e historial y bloquea binarios sin revisión. No publicar .env ni datos de usuarios.
 
-Render está preparado en render.yaml; no aplicarlo hasta configurar conexión PostgreSQL privada, claves, origen CORS exacto y modelo comprobado. Debe mantenerse plan free sin tarjeta. La instancia se duerme tras inactividad; no hay disponibilidad continua garantizada. Configurar Supabase Auth con la URL definitiva y confirmar correos sin desactivar seguridad global. No usar disco local para sesiones.
+Render está desplegado con conexión PostgreSQL privada, claves, origen CORS exacto y modelo comprobado. `render.yaml` documenta el servicio; autoDeploy permanece desactivado. Debe mantenerse plan free sin tarjeta. La instancia se duerme tras inactividad; no hay disponibilidad continua garantizada. Configurar Supabase Auth con la URL definitiva y confirmar correos sin desactivar seguridad global. No usar disco local para sesiones.
 
 ## Limitaciones y entrega académica
 
-Faltan conexión privada al backend, validación completa del agente, dos usuarios reales, persistencia tras reinicio, cuenta demo, validación del despliegue completo. Los entregables actuales son informes de avance, no evidencia de finalización. El estudiante grabará el video conforme a docs/video-script.md; no se generó video.
+La cobertura documental completa, la calibración RAG y la evaluación integral de la rúbrica siguen pendientes. Las dos cuentas de prueba existen; sus credenciales se entregan exclusivamente en el archivo local privado `backend/.env.demo`. El informe PDF y el Word editable están en `deliverables/Informe-Flota-Mentor-AI.pdf` y `deliverables/Informe-Flota-Mentor-AI.docx`, con diez capturas auténticas. El generador reproducible es `scripts/build_evidence_report.py`; los artefactos y capturas permanecen fuera del repositorio. El informe documenta lo comprobado y las limitaciones, sin afirmar finalización integral de la rúbrica. El estudiante grabará el video conforme a docs/video-script.md; no se generó video.
