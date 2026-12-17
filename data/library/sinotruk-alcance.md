@@ -1,0 +1,4 @@
+# Sinotruk Ecuador: series y límites documentales
+El sitio Sinotruk Ecuador identifica a Vehicentro y ofrece series N, 100, T5G, T7H, C7H, volquetas y mixers. Se verifica así la oferta comercial local; el nombre de serie no determina año, motor, ejes ni capacidad de una unidad concreta.
+La página de resultados T5G depende de carga dinámica y no entregó una ficha técnica verificable en esta investigación. No se indexan especificaciones de motor, pares de apriete, aceites ni referencias de filtros para esa serie. HOWO y SITRAK son denominaciones que deben cotejarse con la placa y la ficha específica; no son permiso para trasladar datos entre variantes.
+Solicitar modelo completo, año, VIN, placa de motor y documento aplicable. Esta nota acredita investigación y exclusión de datos insuficientes, no una ficha técnica de reparación.

@@ -1,0 +1,4 @@
+# Componentes y repuestos: identificación sin inventar compatibilidad
+La guía Cummins R2.8 explica cómo usar el número de serie del motor para encontrar información de servicio y piezas en QuickServe. Esa relación entre identidad y catálogo motiva este procedimiento educativo: reunir VIN, año, código y serie de motor, sistema y referencia visible de la pieza retirada; cotejar con un catálogo aplicable a esa unidad.
+Una coincidencia de marca comercial, cilindrada o aspecto no demuestra compatibilidad. Un número anterior puede tener sustituciones que deben verificarse en fuente del fabricante. No proponer un filtro exacto ni una equivalencia por adivinación.
+La biblioteca no contiene catálogos de piezas completos de las marcas priorizadas. Si no hay fuente específica, informar ese límite y solicitar datos o validación de un proveedor autorizado. No tratar una ficha comercial como catálogo de repuestos.

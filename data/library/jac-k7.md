@@ -1,0 +1,4 @@
+# JAC K7 HFC 4260 manual 550 HP — Ecuador
+Ficha consultada en el catálogo noviembre 2026 de JAC Ecuador; el año de cada unidad no está identificado. La versión manual 550 HP lleva motor WEICHAI WP13.550A0, seis cilindros en línea, 12.540 cm³, inyección electrónica Common Rail Euro III. Declara 550 HP a 1.900 rpm y 2.500 Nm entre 1.000 y 1.400 rpm.
+La transmisión es FAST C16JSDQXL manual de 16 velocidades. PBV 27.000 kg y PBVC 48.000 kg: no interpretar 48 toneladas como carga útil del chasis. La configuración es cabezal 6×4. La ficha indica neumáticos 315/80R22.5.
+Alcance: síntesis de ficha comercial, no manual de reparación. No extrapolar estos datos al K7 automático de 500 HP. No contiene lubricante, intervalo ni filtro exacto: verificar VIN y número de motor antes de seleccionar repuestos.

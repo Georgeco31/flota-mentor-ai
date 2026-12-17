@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-17",
+  "documents": [
+    {
+      "document_id": "foton-aumark",
+      "chunks": 1,
+      "dimensions": 768
+    },
+    {
+      "document_id": "frenos",
+      "chunks": 1,
+      "dimensions": 768
+    },
+    {
+      "document_id": "hino",
+      "chunks": 1,
+      "dimensions": 768
+    },
+    {
+      "document_id": "identificacion",
+      "chunks": 1,
+      "dimensions": 768
+    },
+    {
+      "document_id": "inspeccion",
+      "chunks": 1,
+      "dimensions": 768
+    },
+    {
+      "document_id": "jac-k7",
+      "chunks": 1,
+      "dimensions": 768
+    },
+    {
+      "document_id": "lubricacion",
+      "chunks": 1,
+      "dimensions": 768
+    },
+    {
+      "document_id": "mantenimiento",
+      "chunks": 2,
+      "dimensions": 768
+    },
+    {
+      "document_id": "registro",
+      "chunks": 1,
+      "dimensions": 768
+    },
+    {
+      "document_id": "repuestos",
+      "chunks": 2,
+      "dimensions": 768
+    },
+    {
+      "document_id": "rodaje",
+      "chunks": 1,
+      "dimensions": 768
+    },
+    {
+      "document_id": "sinotruk-alcance",
+      "chunks": 1,
+      "dimensions": 768
+    },
+    {
+      "document_id": "viaje",
+      "chunks": 1,
+      "dimensions": 768
+    }
+  ],
+  "total_documents": 13,
+  "total_chunks": 15,
+  "idempotent_second_run_no_requests": true
+}

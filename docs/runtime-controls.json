@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-17",
+  "checks": [
+    {
+      "test": "Hilo ocupado se rechaza antes de invocar el modelo",
+      "passed": true,
+      "seconds": 0.516
+    },
+    {
+      "test": "Rechazo concurrente no consume cuota externa",
+      "passed": true
+    },
+    {
+      "test": "Entrada de más de 4000 caracteres rechazada",
+      "passed": true,
+      "http": 422
+    },
+    {
+      "test": "CORS rechaza un origen no autorizado",
+      "passed": true,
+      "http": 400
+    },
+    {
+      "test": "Token manipulado no permite listar conversaciones",
+      "passed": true,
+      "http": 401
+    },
+    {
+      "test": "Solicitud anónima rechazada",
+      "passed": true,
+      "http": 401
+    }
+  ],
+  "external_model_calls": 0
+}

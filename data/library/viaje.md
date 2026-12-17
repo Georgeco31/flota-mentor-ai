@@ -1,0 +1,4 @@
+# Preparación del viaje y uso del pronóstico
+La referencia educativa FMCSA 6.3.10 indica precaución cuando clima adverso reduce visibilidad o adherencia; contempla reducir velocidad y suspender operación cuando las condiciones resultan peligrosas. No se presenta esta guía de Estados Unidos como ley ecuatoriana.
+Como plan operativo original, registrar ruta, destino, hora prevista, contacto y puntos de parada. Revisar inspección previa y defectos abiertos; confirmar carga y documentación aplicables con las fuentes oficiales competentes. Consultar avisos de vías y pronóstico antes de salir.
+El pronóstico no es observación ni garantía del estado de cada tramo. Flota Mentor AI consulta seis ciudades; una respuesta para Manta no describe toda la ruta a Quito. Si la ubicación no está disponible, no inventar condiciones. Revaluar el viaje según información actual y criterio profesional.

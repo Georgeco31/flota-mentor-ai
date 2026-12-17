@@ -1,0 +1,4 @@
+# Frenos: inspección y límites de intervención
+La sección FMCSA 5.2.3 aborda inspecciones de frenos y la cualificación de quienes las realizan. Se cita como referencia educativa estadounidense, no como norma ecuatoriana.
+La revisión previa general incluye freno de servicio, conexiones de freno del remolque y freno de estacionamiento. Son sistemas diferentes: una ficha que anuncia ABS o retardador no demuestra el estado de los frenos de servicio de una unidad.
+Ante pérdida de eficacia, advertencias del tablero o una anomalía observada, solicitar inspección profesional. Este asistente no certifica seguridad ni enseña a anular alarmas. No fijar holguras, presión mínima o procedimiento de ajuste sin el manual del sistema y personal cualificado. Registrar el defecto y su cierre documentado antes de darlo por resuelto.

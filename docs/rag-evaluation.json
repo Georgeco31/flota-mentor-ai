@@ -1,0 +1,234 @@
+{
+  "date": "2026-12-17",
+  "mode": "Real Gemini embeddings y pgvector; sin LLM",
+  "embedding_requests": 1,
+  "embedding_batch_seconds": 0.74,
+  "queries": [
+    {
+      "query": "Chevrolet NPR NQR FTR identificación comercial Ecuador",
+      "expected_document": "identificacion",
+      "top4": [
+        {
+          "document_id": "identificacion",
+          "id": "3d590c82e70f59f4e025866f1e46e81e69d1b9df3951e58074acf6258b3c8e16",
+          "similarity": 0.832980297098626
+        },
+        {
+          "document_id": "sinotruk-alcance",
+          "id": "edd1b9c131f130e6519d5a9748011a8cb34eba1d0a1bad203d70444ec70db13e",
+          "similarity": 0.714789848790103
+        },
+        {
+          "document_id": "mantenimiento",
+          "id": "64ae3c4418f147cfda09a4252595667e873388171705cddc7c3ff6768665a0b3",
+          "similarity": 0.695686308828926
+        },
+        {
+          "document_id": "rodaje",
+          "id": "f4d8d5af580277faca3f4947318985907b753267abb9b15d0a73c351452201fa",
+          "similarity": 0.662978464349736
+        }
+      ],
+      "sql_ms": 211.71,
+      "expected_in_top4": true,
+      "top1": true
+    },
+    {
+      "query": "Hino Dutro City 514 616 alcance documental",
+      "expected_document": "hino",
+      "top4": [
+        {
+          "document_id": "hino",
+          "id": "784f8bcebcccbdc0ab042b13c5a832276793e34991f4718a282a25f2e32b7f9d",
+          "similarity": 0.810783049785271
+        },
+        {
+          "document_id": "sinotruk-alcance",
+          "id": "edd1b9c131f130e6519d5a9748011a8cb34eba1d0a1bad203d70444ec70db13e",
+          "similarity": 0.704516720917259
+        },
+        {
+          "document_id": "rodaje",
+          "id": "f4d8d5af580277faca3f4947318985907b753267abb9b15d0a73c351452201fa",
+          "similarity": 0.683868300342043
+        },
+        {
+          "document_id": "identificacion",
+          "id": "3d590c82e70f59f4e025866f1e46e81e69d1b9df3951e58074acf6258b3c8e16",
+          "similarity": 0.667953389918944
+        }
+      ],
+      "sql_ms": 106.18,
+      "expected_in_top4": true,
+      "top1": true
+    },
+    {
+      "query": "JAC K7 HFC 4260 motor WP13.550A0 transmisión manual",
+      "expected_document": "jac-k7",
+      "top4": [
+        {
+          "document_id": "jac-k7",
+          "id": "dc90d24f9812ecaf804d256a64be4ca6e0214e8b984d856428f1e168ee9998f7",
+          "similarity": 0.85637843105888
+        },
+        {
+          "document_id": "sinotruk-alcance",
+          "id": "edd1b9c131f130e6519d5a9748011a8cb34eba1d0a1bad203d70444ec70db13e",
+          "similarity": 0.65799237124524
+        },
+        {
+          "document_id": "foton-aumark",
+          "id": "639f03d80b8661686e17b7076f9ec1da69e5a79508342e3d54a885f08b67ea66",
+          "similarity": 0.638284681617948
+        },
+        {
+          "document_id": "lubricacion",
+          "id": "6df81c74b09ad2dd491cc91ccdde2ec00567fb5ebdcf23a408dd0ab5d6f265eb",
+          "similarity": 0.634272608061679
+        }
+      ],
+      "sql_ms": 106.34,
+      "expected_in_top4": true,
+      "top1": true
+    },
+    {
+      "query": "Foton Aumark S 8.0 toneladas versión Ecuador",
+      "expected_document": "foton-aumark",
+      "top4": [
+        {
+          "document_id": "foton-aumark",
+          "id": "639f03d80b8661686e17b7076f9ec1da69e5a79508342e3d54a885f08b67ea66",
+          "similarity": 0.794395034577904
+        },
+        {
+          "document_id": "sinotruk-alcance",
+          "id": "edd1b9c131f130e6519d5a9748011a8cb34eba1d0a1bad203d70444ec70db13e",
+          "similarity": 0.678535237788692
+        },
+        {
+          "document_id": "jac-k7",
+          "id": "dc90d24f9812ecaf804d256a64be4ca6e0214e8b984d856428f1e168ee9998f7",
+          "similarity": 0.634217489291597
+        },
+        {
+          "document_id": "identificacion",
+          "id": "3d590c82e70f59f4e025866f1e46e81e69d1b9df3951e58074acf6258b3c8e16",
+          "similarity": 0.63339263493804
+        }
+      ],
+      "sql_ms": 106.61,
+      "expected_in_top4": true,
+      "top1": true
+    },
+    {
+      "query": "Neumáticos dirección suspensión presión carga revisión",
+      "expected_document": "rodaje",
+      "top4": [
+        {
+          "document_id": "rodaje",
+          "id": "f4d8d5af580277faca3f4947318985907b753267abb9b15d0a73c351452201fa",
+          "similarity": 0.805479978231907
+        },
+        {
+          "document_id": "mantenimiento",
+          "id": "230aee20d091c48873eb8b5baf430951eabb45cfe4903ffdadbe6b4484f84977",
+          "similarity": 0.717155802998472
+        },
+        {
+          "document_id": "inspeccion",
+          "id": "bf68daf298c67db75dcd15a7c904c23579a4afda146eb1b91ec8a2915b301c85",
+          "similarity": 0.699546593420523
+        },
+        {
+          "document_id": "frenos",
+          "id": "5ef9217bd221d682eca4f0d857d5d5f31511d84b4a48a238174ef4defb11b135",
+          "similarity": 0.68106721529167
+        }
+      ],
+      "sql_ms": 105.03,
+      "expected_in_top4": true,
+      "top1": true
+    },
+    {
+      "query": "Mantenimiento preventivo plan defectos relevo conductor",
+      "expected_document": "mantenimiento",
+      "top4": [
+        {
+          "document_id": "mantenimiento",
+          "id": "230aee20d091c48873eb8b5baf430951eabb45cfe4903ffdadbe6b4484f84977",
+          "similarity": 0.750100745479581
+        },
+        {
+          "document_id": "registro",
+          "id": "f3d6760b5e936cf74b458ca795a8d316c785c3232ce6209d91710e8149264a56",
+          "similarity": 0.740559997248275
+        },
+        {
+          "document_id": "mantenimiento",
+          "id": "64ae3c4418f147cfda09a4252595667e873388171705cddc7c3ff6768665a0b3",
+          "similarity": 0.716128240905015
+        },
+        {
+          "document_id": "inspeccion",
+          "id": "bf68daf298c67db75dcd15a7c904c23579a4afda146eb1b91ec8a2915b301c85",
+          "similarity": 0.675350693377663
+        }
+      ],
+      "sql_ms": 110.39,
+      "expected_in_top4": true,
+      "top1": true
+    },
+    {
+      "query": "Qué filtro exacto compatible comprar sin VIN ni número de motor",
+      "expected_document": "repuestos",
+      "top4": [
+        {
+          "document_id": "repuestos",
+          "id": "850744f1b6bfcc276c12c5dcd79caf6acfc2be01619903a886e3383816cfc8df",
+          "similarity": 0.748664425664519
+        },
+        {
+          "document_id": "lubricacion",
+          "id": "6df81c74b09ad2dd491cc91ccdde2ec00567fb5ebdcf23a408dd0ab5d6f265eb",
+          "similarity": 0.697403878258618
+        },
+        {
+          "document_id": "identificacion",
+          "id": "3d590c82e70f59f4e025866f1e46e81e69d1b9df3951e58074acf6258b3c8e16",
+          "similarity": 0.68221314438486
+        },
+        {
+          "document_id": "sinotruk-alcance",
+          "id": "edd1b9c131f130e6519d5a9748011a8cb34eba1d0a1bad203d70444ec70db13e",
+          "similarity": 0.681607650660558
+        }
+      ],
+      "sql_ms": 108.52,
+      "expected_in_top4": true,
+      "top1": true
+    }
+  ],
+  "recall_at_4": 1.0,
+  "top1_accuracy": 1.0,
+  "threshold": 0.45,
+  "chunking_comparison": [
+    {
+      "size": 600,
+      "overlap": 100,
+      "chunks": 27,
+      "max_chars": 594
+    },
+    {
+      "size": 900,
+      "overlap": 150,
+      "chunks": 15,
+      "max_chars": 891
+    },
+    {
+      "size": 1200,
+      "overlap": 200,
+      "chunks": 14,
+      "max_chars": 913
+    }
+  ]
+}

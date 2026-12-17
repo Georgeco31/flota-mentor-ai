@@ -2,7 +2,7 @@
 
 ## Estado actual
 
-Frontend y backend publicados y funcionales. Dos cuentas reales con login comprobado; seis controles de aislamiento aprobados, RAG y pronóstico mediante tool calling real, y ambos historiales idénticos tras reiniciar Render. Informe de 15 páginas en PDF y Word con diez capturas auténticas. No se declara completada la rúbrica: faltan ampliación documental, calibración RAG y evaluación integral. Las secciones siguientes conservan cronológicamente los estados y bloqueos anteriores.
+Frontend y backend publicados y funcionales. Dos cuentas reales con login comprobado; seis controles de aislamiento aprobados, RAG y pronóstico mediante tool calling real, y ambos historiales idénticos tras reiniciar Render. Biblioteca ampliada: 13 documentos y 15 fragmentos; siete búsquedas reales correctas en primera posición. Se amplió la evaluación de marcas, repuestos, memoria, cuotas y concurrencia. El informe PDF y Word incluye capturas auténticas. No se asigna calificación ni se acredita el video; la matriz distingue las pruebas y limitaciones. Las secciones siguientes conservan cronológicamente los estados y bloqueos anteriores.
 
 ## Fase inicial — registro histórico
 
@@ -58,3 +58,13 @@ Consulta RAG real completada desde la web publicada con cuatro fuentes; historia
 Se inició dep-dci09jrl550s73evboq0 para comprobar persistencia después de reiniciar el backend, comparando hashes de los dos historiales.
 
 Resultado de reinicio: ambos historiales se recuperaron con hashes idénticos después de dep-dci09jrl550s73evboq0 live. Tool calls reales confirmados en los checkpoints: buscar_conocimiento_tecnico para A y consultar_pronostico para B. Se incluyeron diez capturas auténticas en el informe; una documenta el fallo inicial corregido.
+
+## Ampliación y aceptación adicional
+
+Se añadieron nueve documentos originales: JAC K7 manual, Foton Aumark, alcance Sinotruk, mantenimiento, lubricación, frenos, rodaje, repuestos y viaje. El índice real contiene 13 documentos y 15 fragmentos de 768 dimensiones. Dos solicitudes de embeddings para once fragmentos nuevos; una segunda ingesta no produjo cambios ni llamadas. La actualización es transaccional y una prueba local comprueba que embeddings incompletos conservan el índice. 20 pruebas locales aprobaron.
+
+Evaluación real de recuperación: siete consultas, 7/7 documentos esperados en primera posición y top cuatro. Comparación local de fragmentación 600/100: 27; 900/150: 15; 1200/200: 14. Solo la configuración 900/150 tiene evaluación semántica real; no se afirma optimalidad ni calibración general del umbral.
+
+Consulta combinada de marcas en producción: Chevrolet e Hino con alcance comercial, JAC K7 manual con motor específico y tres citas válidas. El agente rechazó inventar un filtro sin identificación. Duración 10,322 s, primer token 9,216 s. El primer selector de continuación tomó un hilo vacío: ese resultado no acredita memoria y permanece marcado no válido. La continuación corregida de B tomó un hilo con dos mensajes, produjo cuatro y conservó los anteriores; recordó el pronóstico sin volver a usar herramientas.
+
+La cuota real de A agotada rechazó otra consulta sin incremento del contador. B alcanzó cinco llamadas tras la continuación. No se restablecieron contadores ni se crearon cuentas para eludir el límite. Seis controles HTTP/concurrencia adicionales aprobaron sin llamar al modelo. Quedan como limitaciones una medición propia de arranque en frío, pruebas de carga y calibración estadística; el video corresponde al estudiante.

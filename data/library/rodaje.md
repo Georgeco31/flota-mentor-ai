@@ -1,0 +1,4 @@
+# Neumáticos, dirección y suspensión: revisión documental
+FMCSA 5.1.14 relaciona neumáticos con carga, presión y ausencia de defectos; no ofrece una presión única para todos los camiones. Elegir presión y capacidad con identificación del neumático, eje, carga y documentación aplicable.
+FMCSA 5.1.13 incluye ejes, ballestas, resortes, barras de torsión y suspensión neumática entre los componentes que deben conservar integridad estructural. La lista ayuda a organizar la inspección, no define pares de apriete ni tolerancias.
+La inspección previa incluye dirección, ruedas y aros. Un dato comercial de medida de llanta no demuestra compatibilidad de cualquier repuesto. Ante un defecto o alteración de dirección o suspensión, remitir a taller; no asegurar aptitud para circular. Referencias educativas de Estados Unidos; no se atribuyen como legislación ecuatoriana.

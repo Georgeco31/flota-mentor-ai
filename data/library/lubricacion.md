@@ -1,0 +1,4 @@
+# Motor y lubricación: cómo identificar la fuente correcta
+La guía Cummins R2.8 CM2220 R101B, boletín 5504137, explica que el lubricante y el intervalo de aceite y filtro influyen en la durabilidad. Prolongar el intervalo fuera de lo recomendado puede aumentar desgaste y depósitos. La identificación por número de serie permite localizar documentación del motor.
+Esta referencia es un ejemplo de documentación de un motor concreto; no demuestra que el R2.8 equipe un camión Chevrolet, Hino, JAC, Foton o Sinotruk de esta biblioteca. No se traslada su viscosidad a otros motores.
+Antes de indicar aceite, obtener código y serie del motor, año, aplicación y manual correspondiente. Distinguir grado de viscosidad de norma de desempeño. Si falta esa fuente, reconocer la limitación y no inventar litros, viscosidad ni kilómetros de cambio.

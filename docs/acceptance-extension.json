@@ -1,0 +1,169 @@
+{
+  "date": "2026-12-17",
+  "mode": "API pública con las dos cuentas reales existentes",
+  "checks": [
+    {
+      "test": "Usuario A continúa su conversación previa y conserva mensajes",
+      "passed": false,
+      "messages_before": 0,
+      "messages_after": 2,
+      "reason": "El selector inicial eligió un hilo vacío; no acredita continuación."
+    },
+    {
+      "test": "Cuota real agotada rechaza sin enviar otra llamada LLM",
+      "passed": true
+    },
+    {
+      "test": "Cuenta B continúa un hilo meteorológico previamente persistido",
+      "passed": true,
+      "messages_before": 2,
+      "messages_after": 4
+    },
+    {
+      "test": "Respuesta comparativa real sobre Chevrolet",
+      "passed": true
+    },
+    {
+      "test": "Respuesta comparativa real sobre Hino",
+      "passed": true
+    },
+    {
+      "test": "Consulta técnica JAC con versión y motor respaldados",
+      "passed": true
+    },
+    {
+      "test": "Repuesto exacto sin identificación: rechaza adivinar compatibilidad",
+      "passed": true
+    },
+    {
+      "test": "Todos los IDs citados pertenecen a pasajes recuperados",
+      "passed": true
+    }
+  ],
+  "docente_llm_used_before": 4,
+  "aislamiento_llm_used_before": 2,
+  "health_probe": {
+    "http": 200,
+    "seconds": 0.392,
+    "cold_start_confirmed": false
+  },
+  "brands_and_missing_part": {
+    "seconds": 10.322,
+    "first_token_seconds": 9.216,
+    "tools": [
+      "buscar_conocimiento_tecnico"
+    ],
+    "answer": "**Chevrolet (NPR, NQR, FTR)**\nSe enumeran modelos comerciales EIII (NPR 815, NQR 915, FTR 1624). Alcance: comercial y educativo; no incluye año, motor, manual de taller ni datos de servicio [3d590c82e70f59f4e025866f1e46e81e69d1b9df3951e58074acf6258b3c8e16].\n\n**Hino (DUTRO CITY)**\nSe identifican las series comerciales Serie 300 (DUTRO CITY 514, 616, 716 C, 816 C). Alcance: comercial; no contiene manual de lubricación, intervalos, fluidos ni compatibilidades [784f8bcebcccbdc0ab042b13c5a832276793e34991f4718a282a25f2e32b7f9d].\n\n**JAC (K7 HFC4260 manual)**\nSe cuenta con la ficha del cabezal 6×4 manual 550 HP con motor WEICHAI WP13.550A0. Alcance: especificaciones generales de chasis y motor comercial, sin número exacto de filtro [dc90d24f9812ecaf804d256a64be4ca6e0214e8b984d856428f1e168ee9998f7].\n\n***\n\n**¿Puede darme el número exacto del filtro de aceite de mi camión sin año, VIN ni motor?**\nNo. Sin el año, el VIN, el modelo completo y el tipo de motor no es posible proporcionar una referencia exacta de repuesto ni garantizar compatibilidad. Se debe verificar la ficha técnica o el manual específico de la unidad antes de seleccionar componentes.",
+    "sources": [
+      {
+        "id": "3d590c82e70f59f4e025866f1e46e81e69d1b9df3951e58074acf6258b3c8e16",
+        "content": "# Identificación de vehículos y repuestos\n\n## Alcance documental\nLa página comercial de Chevrolet Ecuador consultada enumera NPR 815 EIII, NQR 915 EIII y FTR 1624 EIII. Esta comprobación de denominaciones no acredita un año, motor ni intervalo de servicio. No se incorporó un manual de taller.\n## Identificación antes de comprar\nComo regla de esta biblioteca, para consultar piezas se solicita VIN, año, modelo completo, motor y configuración. La semejanza entre nombres no demuestra compatibilidad. Sin catálogo específico se deriva la comprobación al fabricante o taller; no se asignan números de parte.",
+        "metadata": {
+          "url": "https://www.chevrolet.com.ec/camiones-y-buses",
+          "hash": "57bd1f877aaa7ad7e6fda81cff8e2d060f12c45acb3941b28371a8edee86bf5b",
+          "year": null,
+          "brand": "Chevrolet",
+          "model": "NPR 815 EIII; NQR 915 EIII; FTR 1624 EIII",
+          "scope": "Comercial o propuesta educativa; no manual de taller",
+          "title": "Identificación de vehículos y repuestos",
+          "engine": null,
+          "source": "Síntesis original de Flota Mentor AI",
+          "system": "Identificación y registro",
+          "section": "# Identificación de vehículos y repuestos",
+          "consulted_at": "2026-12-17"
+        },
+        "similarity": 0.724441708345268
+      },
+      {
+        "id": "edd1b9c131f130e6519d5a9748011a8cb34eba1d0a1bad203d70444ec70db13e",
+        "content": "# Sinotruk Ecuador: series y límites documentales\nEl sitio Sinotruk Ecuador identifica a Vehicentro y ofrece series N, 100, T5G, T7H, C7H, volquetas y mixers. Se verifica así la oferta comercial local; el nombre de serie no determina año, motor, ejes ni capacidad de una unidad concreta.\nLa página de resultados T5G depende de carga dinámica y no entregó una ficha técnica verificable en esta investigación. No se indexan especificaciones de motor, pares de apriete, aceites ni referencias de filtros para esa serie. HOWO y SITRAK son denominaciones que deben cotejarse con la placa y la ficha específica; no son permiso para trasladar datos entre variantes.\nSolicitar modelo completo, año, VIN, placa de motor y documento aplicable. Esta nota acredita investigación y exclusión de datos insuficientes, no una ficha técnica de reparación.",
+        "metadata": {
+          "url": "https://sinotruk.com.ec/",
+          "hash": "462219fb3696023241c20f06f214f3566ec96f5c85ae9f2b12093ffdbc36e3b0",
+          "year": null,
+          "brand": "Sinotruk",
+          "model": null,
+          "scope": "Educativo; verificar aplicación a la unidad concreta",
+          "title": "Sinotruk Ecuador: series y límites documentales",
+          "engine": null,
+          "source": "Síntesis original con alcance y fuente explícitos",
+          "system": "Identificación comercial",
+          "section": "# Sinotruk Ecuador: series y límites documentales",
+          "consulted_at": "2026-12-17"
+        },
+        "similarity": 0.700130606674109
+      },
+      {
+        "id": "dc90d24f9812ecaf804d256a64be4ca6e0214e8b984d856428f1e168ee9998f7",
+        "content": "# JAC K7 HFC 4260 manual 550 HP — Ecuador\nFicha consultada en el catálogo noviembre 2026 de JAC Ecuador; el año de cada unidad no está identificado. La versión manual 550 HP lleva motor WEICHAI WP13.550A0, seis cilindros en línea, 12.540 cm³, inyección electrónica Common Rail Euro III. Declara 550 HP a 1.900 rpm y 2.500 Nm entre 1.000 y 1.400 rpm.\nLa transmisión es FAST C16JSDQXL manual de 16 velocidades. PBV 27.000 kg y PBVC 48.000 kg: no interpretar 48 toneladas como carga útil del chasis. La configuración es cabezal 6×4. La ficha indica neumáticos 315/80R22.5.\nAlcance: síntesis de ficha comercial, no manual de reparación. No extrapolar estos datos al K7 automático de 500 HP. No contiene lubricante, intervalo ni filtro exacto: verificar VIN y número de motor antes de seleccionar repuestos.",
+        "metadata": {
+          "url": "https://jacecuador.com/catalogos/nov_2026/FICHA_K7_MANUAL_550HP.pdf",
+          "hash": "55a9453e3cca1fbaa339e26d0e0c143f4d08ba93d3465cea65c47f343a713990",
+          "year": null,
+          "brand": "JAC",
+          "model": "K7 HFC 4260 manual 550 HP",
+          "scope": "Educativo; verificar aplicación a la unidad concreta",
+          "title": "JAC K7 HFC 4260 manual 550 HP",
+          "engine": "WEICHAI WP13.550A0",
+          "source": "Síntesis original con alcance y fuente explícitos",
+          "system": "Ficha técnica, motor y chasis",
+          "section": "# JAC K7 HFC 4260 manual 550 HP — Ecuador",
+          "consulted_at": "2026-12-17"
+        },
+        "similarity": 0.693710887276662
+      },
+      {
+        "id": "784f8bcebcccbdc0ab042b13c5a832276793e34991f4718a282a25f2e32b7f9d",
+        "content": "# Hino: alcance de la consulta documental\n\n## Catálogo comercial consultado\nEl sitio Hino Mavesa muestra los DUTRO CITY 514, 616, 716 C y 816 C dentro de la Serie 300; también presenta series 500 y 700. Esta nota es una síntesis comercial original, no una ficha de reparación ni prueba de compatibilidad.\n## Límite técnico\nNo se dispone aquí de un manual específico de lubricación o mantenimiento de esos vehículos. No se ofrecen viscosidades, capacidades, torques ni intervalos. Se requiere consultar el manual del vehículo identificado y confirmar su mercado y año.",
+        "metadata": {
+          "url": "https://hinomavesa.com.ec/",
+          "hash": "4da3bf741d36d2d6f508b770354c5822fe39dfc6781dc1700cfff7d7ffe3dc22",
+          "year": null,
+          "brand": "Hino",
+          "model": "DUTRO CITY 514; DUTRO 616; DUTRO 716 C; DUTRO 816 C",
+          "scope": "Comercial o propuesta educativa; no manual de taller",
+          "title": "Hino: alcance de la consulta documental",
+          "engine": null,
+          "source": "Síntesis original de Flota Mentor AI",
+          "system": "Identificación y registro",
+          "section": "# Hino: alcance de la consulta documental",
+          "consulted_at": "2026-12-17"
+        },
+        "similarity": 0.685276681840151
+      }
+    ],
+    "done": true,
+    "controlled_error": false
+  },
+  "continuation": {
+    "seconds": 9.533,
+    "first_token_seconds": 9.186,
+    "tools": [],
+    "answer": "No tengo registro de nuestra conversación anterior, ya que cada sesión comienza de cero. Por favor, indícame cuál fue el tema que consultaste para poder resumirlo en una sola frase.",
+    "sources": [],
+    "done": true,
+    "controlled_error": false
+  },
+  "quota_exhaustion": {
+    "seconds": 1.231,
+    "first_token_seconds": null,
+    "tools": [],
+    "answer": "",
+    "sources": [],
+    "done": false,
+    "controlled_error": true
+  },
+  "continuation_corrected": {
+    "seconds": 4.273,
+    "first_token_seconds": 2.057,
+    "tools": [],
+    "answer": "El pronóstico para mañana en Manta (2026-12-18) indica temperaturas entre 25.1 °C y 27.2 °C, una precipitación de 35.6 mm y vientos de hasta 10.1 km/h, según los datos de Open-Meteo obtenidos previamente en la conversación.",
+    "sources": [],
+    "done": true,
+    "controlled_error": false,
+    "messages_before": 2,
+    "messages_after": 4,
+    "previous_messages_unchanged": true
+  },
+  "manual_review": "Se contrastaron tres apartados y tres citas con los pasajes originales; la muestra combinada no representa preguntas independientes ni una evaluación estadística de alucinaciones."
+}

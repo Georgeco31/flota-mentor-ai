@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-17",
+  "pages": 23,
+  "authentic_screenshots": 14,
+  "native_footnotes": 10,
+  "local_tests_passed": 20,
+  "artifacts": "PDF y Word locales, fuera de Git",
+  "secrets_included": false
+}

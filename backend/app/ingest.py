@@ -32,20 +32,40 @@ async def main(dry_run):
     from langchain_google_genai import GoogleGenerativeAIEmbeddings
     embeddings = GoogleGenerativeAIEmbeddings(model='models/gemini-embedding-001', output_dimensionality=768)
     async with database() as pool:
+        changed = []
+        metadata_only = []
         for path in paths:
             parts = chunks(path)
             async with pool.connection() as conn:
-                old = await (await conn.execute('select id from flota_private.chunks where document_id=%s', (path.stem,))).fetchall()
-            if set(r['id'] for r in old) == set(p[0] for p in parts): continue
-            vectors = []
-            for _, content, _ in parts:
-                await reserve(pool, 'ingestion', 'embedding')
-                vectors.append((await embeddings.aembed_documents([content]))[0])
-            async with pool.connection() as conn:
-                async with conn.transaction():
+                old = await (await conn.execute('select id, metadata from flota_private.chunks where document_id=%s', (path.stem,))).fetchall()
+            if set(r['id'] for r in old) == set(p[0] for p in parts):
+                previous = {r['id']: r['metadata'] for r in old}
+                metadata_only.extend((id_, meta) for id_, _, meta in parts if previous[id_] != meta)
+                continue
+            changed.append((path, parts))
+        flat = [part for _, parts in changed for part in parts]
+        vectors = []
+        # Ocho fragmentos de <=900 caracteres quedan dentro de un lote del SDK.
+        # Cada petición real reserva cuota antes de enviarse; sin reindexar lo igual.
+        for start in range(0, len(flat), 8):
+            batch = flat[start:start+8]
+            await reserve(pool, 'ingestion', 'embedding')
+            result = await embeddings.aembed_documents([p[1] for p in batch], batch_size=8)
+            if len(result) != len(batch) or any(len(v) != 768 for v in result):
+                raise RuntimeError('Embeddings incompletos; se conserva el índice anterior')
+            vectors.extend(result)
+        async with pool.connection() as conn:
+            async with conn.transaction():
+                offset = 0
+                for path, parts in changed:
                     await conn.execute('delete from flota_private.chunks where document_id=%s', (path.stem,))
-                    for (id_, content, meta), vec in zip(parts, vectors):
+                    for (id_, content, meta), vec in zip(parts, vectors[offset:offset+len(parts)]):
                         await conn.execute('insert into flota_private.chunks values (%s,%s,%s,%s,%s::vector)', (id_, path.stem, content, Jsonb(meta), str(vec)))
+                    offset += len(parts)
+                for id_, meta in metadata_only:
+                    await conn.execute('update flota_private.chunks set metadata=%s where id=%s', (Jsonb(meta), id_))
+        print(json.dumps({'updated_documents': len(changed), 'embedded_chunks': len(flat),
+                          'embedding_requests': (len(flat)+7)//8, 'metadata_updates': len(metadata_only)}))
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(); parser.add_argument('--dry-run', action='store_true')
