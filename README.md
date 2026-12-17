@@ -2,7 +2,7 @@
 
 Asistente educativo en español para consultas sobre transporte de carga en Ecuador. Práctica N.º 3, Ingeniería de Software, Universidad Laica Eloy Alfaro de Manabí. Autor: George Albert Correa Quiroz.
 
-**En desarrollo, sin despliegue público.** El agente Gemini superó una consulta local con herramienta; falta conectar PostgreSQL al backend y verificar producción. No se declara cumplida la rúbrica. Consulte [el registro de evidencias y bloqueos](docs/progress.md).
+**En desarrollo, con frontend y backend básicos publicados; chat aún no funcional.** El agente Gemini superó una consulta local con herramienta; falta conectar PostgreSQL al backend y verificar producción. No se declara cumplida la rúbrica. Consulte [el registro de evidencias y bloqueos](docs/progress.md).
 
 ## Objetivo y alcance
 
@@ -24,7 +24,7 @@ flowchart LR
  C --> V
 ```
 
-Despliegue previsto: Vercel Hobby para frontend y Render Free para backend. Solo Supabase está aprovisionado y contiene el índice inicial; backend y frontend son locales.
+Despliegue previsto: Vercel Hobby para frontend y Render Free para backend. Frontend público: https://flota-mentor-ai.vercel.app. Backend: https://flota-mentor-ai-backend.onrender.com/health. Ambos responden, pero falta conectar PostgreSQL al backend; el health check no valida RAG ni memoria. Supabase contiene el índice inicial.
 
 ## Estructura
 
@@ -111,4 +111,4 @@ Render está preparado en render.yaml; no aplicarlo hasta configurar conexión P
 
 ## Limitaciones y entrega académica
 
-Faltan conexión privada al backend, validación completa del agente, dos usuarios reales, persistencia tras reinicio, cuenta demo, repositorio remoto y URL pública. Los entregables actuales son informes de avance, no evidencia de finalización. El estudiante grabará el video conforme a docs/video-script.md; no se generó video.
+Faltan conexión privada al backend, validación completa del agente, dos usuarios reales, persistencia tras reinicio, cuenta demo, validación del despliegue completo. Los entregables actuales son informes de avance, no evidencia de finalización. El estudiante grabará el video conforme a docs/video-script.md; no se generó video.

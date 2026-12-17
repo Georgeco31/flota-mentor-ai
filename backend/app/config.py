@@ -1,5 +1,6 @@
 """Carga local automatica; nunca representar ni registrar secretos."""
 import os
+from urllib.parse import quote
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -12,6 +13,10 @@ def load_local_env() -> None:
     # En Render se usan exclusivamente las variables privadas del servicio.
     if os.getenv("RENDER") != "true" and os.getenv("APP_ENV", "development") == "development":
         load_dotenv(BACKEND_DIR / ".env", override=False, verbose=False)
+        load_dotenv(BACKEND_DIR / ".env.database", override=False, verbose=False)
+        password = os.getenv("DATABASE_PASSWORD", "")
+        if password and not os.getenv("DATABASE_URL"):
+            os.environ["DATABASE_URL"] = "postgresql://postgres.vinkbebxufofjmgpwggr:" + quote(password, safe="") + "@aws-2-us-east-1.pooler.supabase.com:5432/postgres?sslmode=require"
 
 
 def positive_limit(name: str, default: int, maximum: int) -> int:

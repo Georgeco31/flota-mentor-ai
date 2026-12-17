@@ -25,3 +25,15 @@ La práctica no está completada ni desplegada. El código continúa la estructu
 Se requiere conexión PostgreSQL privada para ejecutar el backend y el checkpointer; la integración administra SQL pero no entrega contraseña de conexión. No se cambia ni restablece ninguna credencial sin intervención segura. Faltan configuración Auth real y dos cuentas, prueba de memoria tras reinicio, garantía del plan Vercel, repositorio y despliegue público.
 
 No existe URL pública ni cuenta demo. Los costos de Supabase están cotizados en cero y las pruebas Gemini se hicieron bajo Free Tier verificado. No se dispone de extracto contable Google; no se afirma una auditoría financiera completa.
+
+## Continuación autorizada
+
+El usuario autorizó explícitamente publicar el código auditado y continuar. Push de main correcto: 9827240a10e48e184d524b2b1b65799eba138221, https://github.com/Georgeco31/flota-mentor-ai. Auditoría de secretos repetida sin hallazgos.
+Vercel dashboard: Hobby Plan Active, sin métodos de pago, auto-reload Off. La vinculación Git falló por integración GitHub pendiente; se desplegaron los archivos auditados mediante API, sin instalar integraciones ni ampliar permisos. Proyecto prj_UWtwYzYF1MLrAzm0LMJms6J4kxQ5.
+Render: creado servicio srv-dcho279ksfps739sqa1g, compute plan free, workspace Hobby sin tarjeta; autoDeploy no. Build inicial en curso. La IA sigue desactivada y no se configuró DATABASE_URL porque falta la credencial privada.
+
+### Despliegues comprobados
+
+Frontend: https://flota-mentor-ai.vercel.app, deployment dpl_5CCHn3QTxn5Np7vF3DLetsRUnXNH READY. Verificación HTTPS sin autenticación: HTTP 200. Formulario de login observado en navegador de escritorio. Auth apunta al proyecto Supabase correcto. Backend: https://flota-mentor-ai-backend.onrender.com, deployment dep-dcho27pksfps739sqbdg live, /health devuelve {"status":"ok"}. CORS configurado con el origen exacto del frontend. No hay conexión DB en runtime; el health check no acredita que el chat funcione.
+
+Bloqueo acreditado en dashboard Supabase: la contraseña de PostgreSQL no es visible después de creación. Session pooler gratuito: aws-2-us-east-1.pooler.supabase.com:5432; usuario postgres.vinkbebxufofjmgpwggr. Se preparó backend/.env.database privado, permisos 0600 e ignorado por Git para recibir DATABASE_PASSWORD. No se cambió la contraseña ni se agregó IPv4 de pago. Falta esa credencial para completar backend, Auth con dos usuarios y pruebas de persistencia. La IA continúa bloqueada.
