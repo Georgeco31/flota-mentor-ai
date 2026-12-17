@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-17",
+  "scope": "real local; sin PostgreSQL ni despliegue",
+  "llm_error_type": "GoogleModelNotFoundError",
+  "embedding_dimensions": 768,
+  "weather": {
+    "ubicacion": "manta, Ecuador",
+    "tipo": "pronóstico, no observación",
+    "daily": {
+      "time": [
+        "2026-12-17",
+        "2026-12-18"
+      ],
+      "temperature_2m_max": [
+        29.7,
+        27.4
+      ],
+      "temperature_2m_min": [
+        25.6,
+        25.4
+      ],
+      "precipitation_sum": [
+        27.6,
+        38.9
+      ],
+      "wind_speed_10m_max": [
+        15.7,
+        9.3
+      ]
+    },
+    "unidades": {
+      "time": "iso8601",
+      "temperature_2m_max": "°C",
+      "temperature_2m_min": "°C",
+      "precipitation_sum": "mm",
+      "wind_speed_10m_max": "km/h"
+    },
+    "fuente": "https://open-meteo.com/",
+    "consulta": "2026-12-17T06:09:18.625796+00:00"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-17",
+  "scope": "real local; sin PostgreSQL ni despliegue",
+  "llm_error_type": "GraphRecursionError",
+  "previous_probe": "free-probe.json"
+}

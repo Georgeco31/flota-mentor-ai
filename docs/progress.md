@@ -1,0 +1,27 @@
+# Registro de progreso — 17 de diciembre de 2026
+
+## Estado verificable
+
+La práctica no está completada ni desplegada. El código continúa la estructura original y conserva el .env privado.
+
+- Supabase: organización George Correa confirmada por el usuario; plan free/tier_free; cotización $0 mensual; proyecto independiente `vinkbebxufofjmgpwggr`, ACTIVE_HEALTHY.
+- Migración core aplicada y tablas del checkpointer de langgraph-checkpoint-postgres 3.3.0 creadas en flota_private. RLS activado y acceso público revocado.
+- Cuatro documentos originales procesados con RecursiveCharacterTextSplitter 900/150. Cada documento actual cabe en un fragmento: el solapamiento no interviene todavía. Es punto inicial, no una optimización empírica de recuperación.
+- Cuatro embeddings reales Gemini de 768 dimensiones insertados en pgvector. Conteo SQL: 4, dimensiones: 768.
+- Búsqueda de control con el vector del documento de inspección: Inspección previa al viaje 1.0; Registro de mantenimiento 0.8223175. Es control de integridad del índice, no evaluación semántica independiente con consulta nueva.
+- Gemini: AI Studio muestra Free Tier para el proyecto AI AGENT LANGCHAI. Gemini 2.5 Flash Lite 10 RPM/250K TPM/20 RPD; Gemini Embedding 1 100 RPM/30K TPM/1K RPD; Gemini 3.5 Flash Lite 15 RPM/250K TPM/500 RPD. No se activó billing.
+- LLM real: 2.5 devolvió GoogleModelNotFoundError. 3.5 alcanzó GraphRecursionError en la prueba inicial. La prueba posterior con dos llamadas y límite de una herramienta terminó: tool call real de calcular_costo_operativo, resultado 40 litros/50 USD/0,25 USD por km y respuesta final correcta. Evidencia en agent-trace.json. Flujo local aprobado, sin checkpointer. Sin reintentos automáticos ni cambio a modelo de pago.
+- Embeddings reales: prueba individual exitosa de 768 dimensiones; ingesta inicial en una solicitud de cuatro textos.
+- Open-Meteo real: respuesta para Manta, fechas 17 y 18 de diciembre; JSON en free-probe.json.
+- Frontend Next.js 16.5.3: build webpack correcto. Turbopack falló por restricciones del puerto local; se adoptó webpack.
+- 16 pruebas locales aprobadas. Incluyen create_agent con modelo simulado y ejecución de herramienta real, rechazo de anónimos, denegación de propiedad con DB simulada, validación numérica y chunking. No prueban dos cuentas reales.
+- Navegador: formulario de login/registro local revisado en vista móvil; la vista de escritorio requiere completar comprobación visual. No hay capturas de producción.
+- Render My Workspace: confirmado por el usuario. Dashboard Hobby, No card on file, 0/750 horas, 0/500 minutos de build, 0/5GB, sin cargos ni facturas. No se creó servicio.
+- Vercel: equipo identificado; API get_team omite el plan. Falta comprobar Hobby antes de aprovisionar.
+- GitHub: conector devolvió 404 para Georgeco31/flota-mentor-ai; CLI gh no disponible. Sin repositorio remoto ni push: la revisión automática bloqueó la creación pública hasta recibir autorización específica en chat.
+
+## Bloqueos actuales
+
+Se requiere conexión PostgreSQL privada para ejecutar el backend y el checkpointer; la integración administra SQL pero no entrega contraseña de conexión. No se cambia ni restablece ninguna credencial sin intervención segura. Faltan configuración Auth real y dos cuentas, prueba de memoria tras reinicio, garantía del plan Vercel, repositorio y despliegue público.
+
+No existe URL pública ni cuenta demo. Los costos de Supabase están cotizados en cero y las pruebas Gemini se hicieron bajo Free Tier verificado. No se dispone de extracto contable Google; no se afirma una auditoría financiera completa.

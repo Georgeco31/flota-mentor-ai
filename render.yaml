@@ -1,0 +1,31 @@
+# Preparacion solamente. No aplicar hasta verificar cuenta sin pagos y cuotas.
+services:
+  - type: web
+    name: flota-mentor-ai-backend
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --no-access-log
+    healthCheckPath: /health
+    autoDeployTrigger: off
+    envVars:
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: APP_ENV
+        value: production
+      - key: AI_ENABLED
+        value: "false"
+      - key: FREE_TIER_VERIFIED
+        value: "false"
+      - key: LLM_FREE_QUOTA_VERIFIED
+        value: "false"
+      - key: EMBEDDING_FREE_QUOTA_VERIFIED
+        value: "false"
+      - key: USER_REQUESTS_PER_DAY
+        value: "5"
+      - key: GLOBAL_REQUESTS_PER_DAY
+        value: "20"
+      - key: GLOBAL_REQUESTS_PER_MINUTE
+        value: "2"
+

@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-17",
+  "scope": "real local, sin checkpointer",
+  "events": [
+    {
+      "type": "model_end",
+      "content": [],
+      "tool_calls": [
+        {
+          "name": "calcular_costo_operativo",
+          "args": {
+            "distancia_km": 200,
+            "rendimiento_km_l": 5,
+            "precio_usd_l": 1,
+            "otros_costos_usd": 10
+          },
+          "id": "call_16024161019963579494",
+          "type": "tool_call"
+        }
+      ]
+    },
+    {
+      "type": "tool_start",
+      "name": "calcular_costo_operativo"
+    },
+    {
+      "type": "tool_end",
+      "name": "calcular_costo_operativo",
+      "result": "content='{\"litros_estimados\": 40.0, \"total_usd\": 50.0, \"usd_por_km\": 0.25, \"rendimiento_km_l\": 5.0, \"tipo\": \"estimación con valores aportados\"}' name='calcular_costo_operativo' id='lc_3347d488-e6dc-4c22-99ac-de6ad04dc25f' tool_call_id='call_16024161019963579494'"
+    },
+    {
+      "type": "model_end",
+      "content": [
+        {
+          "type": "text",
+          "text": "El resultado del cálculo operativo es el siguiente:\n\n- **Litros estimados:** 40 L\n- **Gasto total:** $50 USD (incluyendo $10 USD de otros costos)\n- **Costo por kilómetro:** $0.25 USD/km",
+          "index": 0
+        }
+      ],
+      "tool_calls": []
+    }
+  ]
+}
